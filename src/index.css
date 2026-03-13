@@ -1,0 +1,388 @@
+/* ============================================================================================
+   GLOBAL RESET + BASE
+============================================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  font-family: "Inter", sans-serif;
+}
+
+body.dark-mode {
+  background-color: #010410;
+  color: #ffffff;
+}
+
+/* Content sits above the fixed SVG background */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  width: 100%;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.site-header a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 2.5rem;
+}
+
+.logo-part {
+  font-weight: 100;
+}
+
+.desktop-nav {
+  display: flex;
+  gap: 28px;
+  letter-spacing: 2px;
+}
+
+.desktop-nav .nav-link {
+  text-decoration: none;
+  color: inherit;
+  font-size: 1rem;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.join {
+  font-weight: bolder;
+}
+
+.desktop-nav .nav-link:hover {
+  opacity: 1;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 3px;
+  background: currentcolor;
+  border-radius: 2px;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu {
+  position: fixed;
+  top: var(--header-height, 55px);
+  right: 0;
+  left: 0;
+  background: #333;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 8px;
+  gap: 8px;
+  max-height: calc(100vh - var(--header-height, 60px));
+  overflow-y: auto;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.mobile-menu.hidden {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.mobile-menu a {
+  text-decoration: none;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  display: block;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+/* ============================================================================================
+   HERO SECTION
+============================================================================================ */
+
+.hero {
+  width: 100%;
+  padding: 100px 20px 160px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  max-width: 650px;
+  margin: 0 auto 40px;
+  text-align: left;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  max-width: 650px;
+  opacity: 0.9;
+  margin: 0 auto 40px;
+  text-align: left;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 40px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  background: #483add;
+  box-shadow: 0 0 10px rgba(229, 83, 255, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================================================================
+   SECTION TITLES
+============================================================================================ */
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* ============================================================================================
+   WHAT WE OFFER — 3 COLUMN GRID
+============================================================================================ */
+
+.offer-section {
+  padding: 120px 20px;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.offer-card {
+  padding: 32px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.icon-book {
+  background: #483add;
+}
+
+.icon-chat {
+  background: #483add;
+}
+
+.icon-briefcase {
+  background: #483add;
+}
+
+.offer-title {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* ============================================================================================
+   WHO WE SERVE
+============================================================================================ */
+
+.serve-section {
+  padding: 120px 20px;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.serve-list {
+  list-style: none;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  text-align: left;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 500px;
+}
+
+.serve-list li {
+  margin: 10px 0;
+}
+
+.serve-footer {
+  margin-top: 22px;
+  opacity: 0.9;
+}
+
+/* ============================================================================================
+   HOW IT WORKS — STEP CARDS
+============================================================================================ */
+
+.how-section {
+  padding: 120px 20px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.step-card {
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #240952, #f62681);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+/* ============================================================================================
+   MISSION SECTION
+============================================================================================ */
+
+.mission {
+  padding: 140px 20px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-text {
+  width: 100%;
+  padding: 0 20% 30px;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+/* ============================================================================================
+   JOIN SECTION
+============================================================================================ */
+
+.join-section {
+  text-align: center;
+  padding: 140px 20px;
+}
+
+.join-bottom {
+  margin-top: 32px;
+}
+
+/* ============================================================================================
+   FOOTER
+============================================================================================ */
+
+.footer {
+  text-align: center;
+  padding: 40px 0;
+  opacity: 0.8;
+}
+
+/* ============================================================================================
+   FADE-IN SCROLL ANIMATION
+============================================================================================ */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================================================
+   RESPONSIVE
+============================================================================================ */
+
+@media (max-width: 900px) {
+  .offer-grid {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .desktop-nav {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+    color: white;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 40px 20px 60px;
+  }
+}
